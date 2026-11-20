@@ -4,7 +4,7 @@
 # Sound is played here (not by Plasma) so it works the same for every hook event.
 SOUND="$HOME/.local/share/sounds/huh_cat_cut.mp3"
 
-[ -f "$SOUND" ] && (pw-play "$SOUND" >/dev/null 2>&1 &)
+[ -f "$SOUND" ] && (pw-play --volume=0.1 "$SOUND" >/dev/null 2>&1 &)
 gdbus call --session --dest org.freedesktop.Notifications \
     --object-path /org/freedesktop/Notifications \
     --method org.freedesktop.Notifications.Notify \
