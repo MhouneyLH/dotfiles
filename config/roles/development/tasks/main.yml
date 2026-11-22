@@ -175,6 +175,35 @@
         state: absent
   tags: development_opentofu
 
+- name: Install actionlint (GitHub Actions workflow linter)
+  block:
+    - name: Get latest actionlint version
+      ansible.builtin.uri:
+        url: https://api.github.com/repos/rhysd/actionlint/releases/latest
+        return_content: true
+      register: actionlint_release
+
+    - name: Download actionlint
+      ansible.builtin.get_url:
+        url: "https://github.com/rhysd/actionlint/releases/download/{{ actionlint_release.json.tag_name }}/actionlint_{{ actionlint_release.json.tag_name | regex_replace('^v', '') }}_linux_amd64.tar.gz"
+        dest: /tmp/actionlint.tar.gz
+        mode: "0644"
+
+    - name: Extract actionlint
+      ansible.builtin.unarchive:
+        src: /tmp/actionlint.tar.gz
+        dest: /usr/local/bin
+        include: actionlint
+        remote_src: true
+      args:
+        creates: /usr/local/bin/actionlint
+
+    - name: Clean up actionlint archive
+      ansible.builtin.file:
+        path: /tmp/actionlint.tar.gz
+        state: absent
+  tags: development_actionlint
+
 - name: Install uv Python package manager
   block:
     - name: Download uv installer
