@@ -67,6 +67,27 @@
         state: absent
   tags: applications_notes
 
+- name: Download and install Discord
+  # The official .deb does not auto-update: every run re-downloads and reinstalls the latest build.
+  block:
+    - name: Download Discord .deb package
+      ansible.builtin.get_url:
+        url: "https://discord.com/api/download?platform=linux&format=deb"
+        dest: /tmp/discord.deb
+        mode: "0644"
+        force: true
+
+    - name: Install Discord
+      ansible.builtin.apt:
+        deb: /tmp/discord.deb
+        state: present
+
+    - name: Clean up Discord installer
+      ansible.builtin.file:
+        path: /tmp/discord.deb
+        state: absent
+  tags: applications_chat
+
 - name: Install Blender
   ansible.builtin.apt:
     name: blender
