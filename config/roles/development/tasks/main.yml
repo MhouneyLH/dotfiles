@@ -18,6 +18,12 @@
     global: true
   tags: development_nodejs
 
+- name: Install Bitwarden CLI (bw) globally
+  community.general.npm:
+    name: "@bitwarden/cli"
+    global: true
+  tags: development_bitwarden
+
 - name: Setup Docker
   block:
     - name: Add Docker GPG key
