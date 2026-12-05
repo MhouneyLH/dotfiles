@@ -1,5 +1,16 @@
 # Global Context
 Ŝ
+## EduSim and FeuerSim
+
+- Applies to every repository of the GitHub org `EduSim-Engineering-GbR` (feuersim-backend, feuersim-frontend, feuersim-website, platform-ops, orga-ops, engineering-standards, EduDrivingSim).
+- Always respect the EduSim engineering standards there.
+  They live in the plugin `engineering-standards` (repo `EduSim-Engineering-GbR/engineering-standards`) and in each repository's `AGENTS.md`.
+- Before starting work, update the plugin and re-read its skills, as described in the repository's `AGENTS.md`.
+- Where the standards and the rules in this file differ, the standards win.
+  This covers PR titles and descriptions, labels, assignee, project board, ADRs, release versioning and the co-author trailer.
+- The standards do not apply to my personal repositories (for example `homelab`, dotfiles).
+  Use them there only when I ask.
+
 ## Code Style
 
 - No comments unless WHY is non-obvious
