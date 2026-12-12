@@ -88,6 +88,53 @@
         state: absent
   tags: applications_chat
 
+# NetBird client (company VPN): CLI + tray app from the official apt repository.
+# Steps from https://docs.netbird.io/get-started/install/linux (same repo the install script adds).
+# After install, connect once: `sudo netbird up` (browser -> Continue with GitHub), check with `netbird status`.
+- name: Install NetBird client
+  block:
+    - name: Download NetBird GPG key
+      ansible.builtin.get_url:
+        url: https://pkgs.netbird.io/debian/public.key
+        dest: /tmp/netbird.asc
+        mode: "0644"
+
+    - name: Add NetBird GPG key to keyring
+      ansible.builtin.shell:
+        cmd: gpg --dearmor < /tmp/netbird.asc > /usr/share/keyrings/netbird-archive-keyring.gpg
+        creates: /usr/share/keyrings/netbird-archive-keyring.gpg
+
+    - name: Add NetBird repository
+      ansible.builtin.apt_repository:
+        repo: "deb [signed-by=/usr/share/keyrings/netbird-archive-keyring.gpg] https://pkgs.netbird.io/debian stable main"
+        filename: netbird
+        state: present
+
+    - name: Install NetBird CLI and UI
+      ansible.builtin.apt:
+        name:
+          - netbird
+          - netbird-ui
+        state: present
+        update_cache: true
+
+    - name: Install the NetBird service
+      ansible.builtin.command:
+        cmd: netbird service install
+        creates: /etc/systemd/system/netbird.service
+
+    - name: Enable and start the NetBird service
+      ansible.builtin.systemd_service:
+        name: netbird
+        enabled: true
+        state: started
+
+    - name: Clean up NetBird key download
+      ansible.builtin.file:
+        path: /tmp/netbird.asc
+        state: absent
+  tags: applications_vpn
+
 - name: Install Blender
   ansible.builtin.apt:
     name: blender
