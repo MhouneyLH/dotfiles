@@ -28,6 +28,7 @@
       - ca-certificates # SSL certificates
       - gnupg # GPG for package signing
       - lsb-release
+      - wl-clipboard # wl-copy/wl-paste, needed to paste images into Claude Code on Wayland
     state: present
     update_cache: true
   tags: base_packages
