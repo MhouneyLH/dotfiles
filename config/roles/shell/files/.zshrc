@@ -167,6 +167,8 @@ alias unity="GDK_SCALE=2 GDK_DPI_SCALE=0.5 /home/$USER/Unity/Hub/Editor/6000.6.0
 alias unity_feuersim="GDK_SCALE=2 GDK_DPI_SCALE=0.5 /home/$USER/Unity/Hub/Editor/6000.6.0f1/Editor/Unity -projectpath /home/lucas-dev/Documents/git/feuersim/feuersim-frontend"
 alias dn="dotnet"
 alias postman="Postman"
+# session file lives in memory only, but opens the whole vault while it exists -> when done: `bw lock` and delete the file
+alias bw-unlock='(umask 077; bw unlock --raw > "$XDG_RUNTIME_DIR/bw-session")'
 
 # kubernetes
 alias k="kubectl"
